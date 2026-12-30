@@ -3,10 +3,6 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from '@/composables/useI18n'
 import WaveFlowCanvas from './WaveFlowCanvas.vue'
 
-const emit = defineEmits<{
-  navigate: [sectionId: string]
-}>()
-
 const { t } = useI18n()
 const activeRole = ref<0 | 1>(0)
 let roleTimer: number | null = null
@@ -50,44 +46,18 @@ onUnmounted(() => {
             class="role-line"
             :class="{ 'is-active': activeRole === 0, 'is-inactive': activeRole !== 0 }"
           >
-            Full Stack Developer
+            Full Stack <br />Developer
           </span>
           <span
             class="role-line role-line--ai"
             :class="{ 'is-active': activeRole === 1, 'is-inactive': activeRole !== 1 }"
           >
-            Product Developer AI based
+            Product Developer <br />AI based
           </span>
         </span>
       </h1>
 
       <p class="hero-subtitle">{{ t.hero.subtitle }}</p>
-
-      <div class="hero-actions">
-        <a
-          href="#contact"
-          class="btn btn-primary"
-          @click.prevent="emit('navigate', '#contact')"
-        >
-          <span>{{ t.hero.primaryCta }}</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </a>
-        <a
-          href="#experience"
-          class="btn btn-secondary"
-          @click.prevent="emit('navigate', '#experience')"
-        >
-          {{ t.hero.secondaryCta }}
-        </a>
-      </div>
     </div>
 
     <!-- Full-width kinetic wave directly on page background + centralized statement -->
@@ -116,12 +86,12 @@ onUnmounted(() => {
 .hero-top {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .hero-kicker {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.15rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 400;
@@ -132,18 +102,18 @@ onUnmounted(() => {
 .hero-title {
   margin: 0;
   width: 100%;
-  max-width: 19ch;
-  font-size: clamp(2.05rem, 6vw, 4.5rem);
+  font-size: clamp(2.35rem, 6.6vw, 4.9rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.04;
   letter-spacing: -0.042em;
   color: var(--ink);
 }
 
 .role-stage {
   display: grid;
-  place-items: center;
-  min-height: 1.2em;
+  justify-items: start;
+  align-items: center;
+  min-height: 2.15em;
 }
 
 .role-line {
@@ -178,67 +148,14 @@ onUnmounted(() => {
 }
 
 .hero-subtitle {
-  margin: 1.35rem auto 0;
-  max-width: 50ch;
-  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+  margin: 1.35rem 0 0;
+  max-width: 52ch;
+  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
   line-height: 1.65;
   color: var(--ink-secondary);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-  margin-top: 2.1rem;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-size: 0.92rem;
-  font-weight: 500;
-  padding: 0.82rem 1.55rem;
-  border-radius: var(--radius-pill);
-  transition:
-    transform 0.28s var(--ease-spring),
-    box-shadow 0.28s var(--ease-spring),
-    background-color 0.2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-.btn-primary {
-  background: var(--grad-cta);
-  color: var(--ink);
-  box-shadow: var(--shadow-accent);
-}
-
-.btn-primary:hover {
-  box-shadow: var(--shadow-accent-hover);
-}
-
-.btn-secondary {
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: var(--shadow-card);
-}
-
-.btn-secondary:hover {
-  background: var(--accent-50);
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Full-bleed pixel-matrix wave directly on page background */
+/* Full-bleed kinetic wave directly on page background */
 .flow-section {
   width: 100%;
   margin-top: clamp(3rem, 6vw, 4.5rem);
@@ -277,17 +194,6 @@ onUnmounted(() => {
   );
   padding-inline: 0.12em;
   border-radius: 4px;
-}
-
-@media (max-width: 640px) {
-  .hero-actions {
-    width: 100%;
-  }
-
-  .btn {
-    flex: 1 1 auto;
-    min-width: 145px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from '@/composables/useI18n'
 import { profile } from '@/data/profile'
 
@@ -14,23 +14,75 @@ const emit = defineEmits<{
 
 const { locale, t, setLocale } = useI18n()
 const mobileOpen = ref(false)
+const navRef = ref<HTMLElement | null>(null)
+const linkRefs = new Map<string, HTMLElement>()
+
+const indicator = ref({ x: 0, width: 0, ready: false })
 
 const navItems = computed(() => [
   { id: 'home', label: t.value.nav.home },
   { id: 'flow', label: t.value.nav.flow },
+  { id: 'pillars', label: t.value.nav.pillars },
   { id: 'experience', label: t.value.nav.experience },
   { id: 'contact', label: t.value.nav.contact }
 ])
+
+function setLinkRef(id: string, el: unknown) {
+  if (el instanceof HTMLElement) {
+    linkRefs.set(id, el)
+  } else {
+    linkRefs.delete(id)
+  }
+}
+
+function updateIndicator() {
+  const nav = navRef.value
+  const activeEl = linkRefs.get(props.activeSection)
+  if (!nav || !activeEl) return
+
+  // Measure cleanly relative to the nav container
+  const navRect = nav.getBoundingClientRect()
+  const elRect = activeEl.getBoundingClientRect()
+
+  if (elRect.width === 0) return
+
+  indicator.value = {
+    x: elRect.left - navRect.left,
+    width: elRect.width,
+    ready: true
+  }
+}
 
 function handleNav(sectionId: string) {
   mobileOpen.value = false
   emit('navigate', `#${sectionId}`)
 }
 
+watch(
+  [() => props.activeSection, locale],
+  async () => {
+    await nextTick()
+    updateIndicator()
+  },
+  { flush: 'post' }
+)
+
 watch(mobileOpen, (open) => {
   if (typeof document !== 'undefined') {
     document.body.style.overflow = open ? 'hidden' : ''
   }
+})
+
+onMounted(() => {
+  updateIndicator()
+  window.addEventListener('resize', updateIndicator, { passive: true })
+  if (document.fonts && 'ready' in document.fonts) {
+    document.fonts.ready.then(() => updateIndicator())
+  }
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', updateIndicator)
 })
 </script>
 
@@ -47,10 +99,11 @@ watch(mobileOpen, (open) => {
       </a>
 
       <div class="header-right">
-        <nav class="desktop-nav" aria-label="Primary navigation">
+        <nav ref="navRef" class="desktop-nav" aria-label="Primary navigation">
           <a
             v-for="item in navItems"
             :key="item.id"
+            :ref="(el) => setLinkRef(item.id, el)"
             :href="`#${item.id}`"
             class="nav-link"
             :class="{ 'is-active': props.activeSection === item.id }"
@@ -58,9 +111,19 @@ watch(mobileOpen, (open) => {
           >
             {{ item.label }}
           </a>
+
+          <span
+            class="nav-indicator"
+            :class="{ 'is-ready': indicator.ready }"
+            :style="{
+              transform: `translate3d(${indicator.x}px, 0, 0)`,
+              width: `${indicator.width}px`
+            }"
+            aria-hidden="true"
+          ></span>
         </nav>
 
-        <div class="lang-switch" role="group" :aria-label="t.nav.langToggleLabel">
+        <div class="lang-switch" :aria-label="t.nav.langToggleLabel">
           <button
             type="button"
             class="lang-btn"
@@ -70,6 +133,7 @@ watch(mobileOpen, (open) => {
           >
             PT
           </button>
+          <span class="lang-sep" aria-hidden="true">/</span>
           <button
             type="button"
             class="lang-btn"
@@ -107,7 +171,7 @@ watch(mobileOpen, (open) => {
             :class="{ 'is-active': props.activeSection === item.id }"
             @click.prevent="handleNav(item.id)"
           >
-            {{ item.label }}
+            <span class="mobile-link-text">{{ item.label }}</span>
           </a>
         </nav>
       </div>
@@ -162,86 +226,99 @@ watch(mobileOpen, (open) => {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1.75rem;
 }
 
 .desktop-nav {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: 1.45rem;
 }
 
 .nav-link {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-muted);
-  padding: 0.44rem 0.82rem;
-  border-radius: var(--radius-pill);
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+  padding: 0.4rem 0;
+  transition: color 0.25s ease;
 }
 
 .nav-link:hover {
-  color: var(--ink);
-  background: rgba(11, 18, 14, 0.035);
+  color: var(--ink-secondary);
 }
 
 .nav-link.is-active {
-  color: var(--accent-900);
-  background: var(--accent-50);
-  box-shadow: 0 2px 10px -2px rgba(86, 240, 146, 0.35);
+  color: var(--ink);
 }
 
+/* Smooth sliding underline beneath the active section name */
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent-400);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, width;
+  transition:
+    transform 0.38s var(--ease-spring),
+    width 0.38s var(--ease-spring),
+    opacity 0.2s ease;
+}
+
+.nav-indicator.is-ready {
+  opacity: 1;
+}
+
+/* Bare typographic language switch (no container box / no radio pill) */
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  padding: 3px;
-  background: rgba(11, 18, 14, 0.04);
-  border-radius: var(--radius-pill);
+  gap: 0.32rem;
 }
 
 .lang-btn {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.03em;
   color: var(--ink-muted);
-  padding: 0.28rem 0.6rem;
-  border-radius: var(--radius-pill);
-  transition:
-    background-color 0.2s var(--ease-spring),
-    color 0.2s ease,
-    box-shadow 0.2s ease;
+  padding: 0.2rem 0.1rem;
+  transition: color 0.2s ease;
 }
 
 .lang-btn:hover {
-  color: var(--ink);
+  color: var(--ink-secondary);
 }
 
 .lang-btn.is-active {
-  background: var(--paper);
   color: var(--ink);
-  box-shadow: var(--shadow-xs);
+}
+
+.lang-sep {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  opacity: 0.45;
+  user-select: none;
 }
 
 .menu-toggle {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: var(--shadow-xs);
 }
 
 .menu-bars {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  width: 17px;
+  width: 18px;
 }
 
 .menu-bars span {
@@ -275,22 +352,37 @@ watch(mobileOpen, (open) => {
 .mobile-nav {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding-block: 0.9rem 1.35rem;
+  gap: 0.25rem;
+  padding-block: 0.9rem 1.4rem;
 }
 
 .mobile-link {
   font-size: 1rem;
   font-weight: 500;
-  color: var(--ink-secondary);
-  padding: 0.78rem 1rem;
-  border-radius: var(--radius-sm);
-  transition: color 0.2s ease, background-color 0.2s ease;
+  color: var(--ink-muted);
+  padding: 0.7rem 0;
+  transition: color 0.2s ease;
 }
 
 .mobile-link.is-active {
-  color: var(--accent-900);
-  background: var(--accent-50);
+  color: var(--ink);
+}
+
+.mobile-link-text {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.mobile-link.is-active .mobile-link-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent-400);
 }
 
 .drawer-enter-active,
@@ -314,7 +406,13 @@ watch(mobileOpen, (open) => {
   }
 
   .header-right {
-    gap: 0.65rem;
+    gap: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-indicator {
+    transition: none;
   }
 }
 </style>

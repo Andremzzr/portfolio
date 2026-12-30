@@ -1,14 +1,32 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import Lenis from 'lenis'
 
+export type LenisScrollCallback = (scroll: number) => void
+
 let lenisInstance: Lenis | null = null
+const scrollListeners = new Set<LenisScrollCallback>()
+
+function notifyListeners(scroll: number) {
+  for (const cb of scrollListeners) {
+    cb(scroll)
+  }
+}
+
+export function onLenisScroll(cb: LenisScrollCallback): () => void {
+  scrollListeners.add(cb)
+  return () => {
+    scrollListeners.delete(cb)
+  }
+}
 
 export function useLenis() {
   const isScrolled = ref(false)
   let rafId = 0
 
   function onNativeScroll() {
-    isScrolled.value = window.scrollY > 24
+    const y = window.scrollY
+    isScrolled.value = y > 24
+    notifyListeners(y)
   }
 
   onMounted(() => {
@@ -16,7 +34,7 @@ export function useLenis() {
 
     if (!prefersReducedMotion) {
       lenisInstance = new Lenis({
-        duration: 1.05,
+        duration: 1.1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
         gestureOrientation: 'vertical',
@@ -26,6 +44,7 @@ export function useLenis() {
 
       lenisInstance.on('scroll', ({ scroll }: { scroll: number }) => {
         isScrolled.value = scroll > 24
+        notifyListeners(scroll)
       })
 
       const raf = (time: number) => {

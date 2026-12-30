@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import AppHeader from '@/components/AppHeader.vue'
 import HeroSection from '@/components/HeroSection.vue'
+import PillarsSection from '@/components/PillarsSection.vue'
 import ExperienceSection from '@/components/ExperienceSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import { useLenis } from '@/composables/useLenis'
@@ -12,7 +13,7 @@ const activeSection = ref('home')
 let updateActiveSection: (() => void) | null = null
 
 onMounted(() => {
-  const sectionIds = ['home', 'flow', 'experience', 'contact']
+  const sectionIds = ['home', 'flow', 'pillars', 'experience', 'contact']
 
   updateActiveSection = () => {
     const scrollPos = window.scrollY
@@ -51,7 +52,8 @@ onUnmounted(() => {
 })
 
 function handleNavigate(target: string) {
-  scrollTo(target, target === '#home' ? 0 : -74)
+  const offset = target === '#home' || target === '#pillars' ? 0 : -74
+  scrollTo(target, offset)
 }
 </script>
 
@@ -63,7 +65,8 @@ function handleNavigate(target: string) {
       @navigate="handleNavigate"
     />
     <main>
-      <HeroSection @navigate="handleNavigate" />
+      <HeroSection />
+      <PillarsSection />
       <ExperienceSection />
     </main>
     <ContactSection />

@@ -1,5 +1,11 @@
 export type Locale = 'pt' | 'en'
 
+export interface PillarItem {
+  id: string
+  title: string
+  description: string
+}
+
 export interface ExperiencePillar {
   title: string
   company: string
@@ -14,6 +20,7 @@ export interface TranslationContent {
   nav: {
     home: string
     flow: string
+    pillars: string
     experience: string
     contact: string
     menuOpen: string
@@ -24,15 +31,20 @@ export interface TranslationContent {
     rolePrefix: string
     rolesSrOnly: string
     subtitle: string
-    primaryCta: string
-    secondaryCta: string
     statementPrefix: string
     statementHighlight: string
     statementSuffix: string
   }
+  pillars: {
+    heading: string
+    items: PillarItem[]
+  }
   experience: {
     heading: string
     synthesis: string
+    cvPromptPrefix: string
+    cvLinkLabel: string
+    cvPromptSuffix: string
     pillars: ExperiencePillar[]
   }
   contact: {
@@ -50,6 +62,7 @@ export const translations: Record<Locale, TranslationContent> = {
     nav: {
       home: 'Início',
       flow: 'Fluxo',
+      pillars: 'Pilares',
       experience: 'Experiência',
       contact: 'Contato',
       menuOpen: 'Abrir menu de navegação',
@@ -61,16 +74,40 @@ export const translations: Record<Locale, TranslationContent> = {
       rolesSrOnly: 'André Mezzalira Ribeiro — Full Stack Developer e Product Developer AI based',
       subtitle:
         'Engenharia de produto de ponta a ponta, unindo interfaces rápidas, arquitetura escalável e automações orientadas por IA.',
-      primaryCta: 'Vamos conversar',
-      secondaryCta: 'Ver experiência',
       statementPrefix: 'Transformando o caos do seu dia a dia em um ',
       statementHighlight: 'fluxo automatizado e organizado',
       statementSuffix: '.'
+    },
+    pillars: {
+      heading: 'Criação de produtos guiada por 3 pilares.',
+      items: [
+        {
+          id: 'understanding',
+          title: 'Entendimento do produto',
+          description:
+            'Imersão no problema, no negócio e no usuário antes de escrever a primeira linha de código.'
+        },
+        {
+          id: 'continuous',
+          title: 'Desenvolvimento contínuo',
+          description:
+            'Evolução constante com arquitetura limpa, qualidade técnica e melhorias incrementais em produção.'
+        },
+        {
+          id: 'shipping',
+          title: 'Fast shipping',
+          description:
+            'Ciclos curtos de entrega para validar rápido, reduzir atrito e colocar valor real no ar.'
+        }
+      ]
     },
     experience: {
       heading: 'Produto, escala global e automação na prática.',
       synthesis:
         'Atuo há mais de 4 anos construindo produtos digitais completos — de plataformas globais de alto tráfego para clientes internacionais e pipelines de IA até infraestrutura de investimentos no mercado financeiro e automação operacional em múltiplas stacks.',
+      cvPromptPrefix: 'Para detalhes completos, você pode ',
+      cvLinkLabel: 'baixar meu cv',
+      cvPromptSuffix: '.',
       pillars: [
         {
           title: 'Plataformas globais e automação inteligente',
@@ -102,6 +139,7 @@ export const translations: Record<Locale, TranslationContent> = {
     nav: {
       home: 'Home',
       flow: 'Flow',
+      pillars: 'Pillars',
       experience: 'Experience',
       contact: 'Contact',
       menuOpen: 'Open navigation menu',
@@ -113,16 +151,40 @@ export const translations: Record<Locale, TranslationContent> = {
       rolesSrOnly: 'André Mezzalira Ribeiro — Full Stack Developer and Product Developer AI based',
       subtitle:
         'End-to-end product engineering blending crisp interfaces, scalable backend architecture, and AI-driven automation.',
-      primaryCta: 'Get in touch',
-      secondaryCta: 'View experience',
       statementPrefix: 'Transforming the chaos of your daily routine into an ',
       statementHighlight: 'automated, organized flow',
       statementSuffix: '.'
+    },
+    pillars: {
+      heading: 'Product creation built on 3 core pillars.',
+      items: [
+        {
+          id: 'understanding',
+          title: 'Product understanding',
+          description:
+            'Deep alignment on the problem, business goals, and user context before writing the first line of code.'
+        },
+        {
+          id: 'continuous',
+          title: 'Continuous development',
+          description:
+            'Steady iteration backed by clean architecture, technical rigor, and reliable evolution in production.'
+        },
+        {
+          id: 'shipping',
+          title: 'Fast shipping',
+          description:
+            'Short delivery cycles to validate early, cut friction, and put real value into users’ hands.'
+        }
+      ]
     },
     experience: {
       heading: 'Product craft, global scale, and practical automation.',
       synthesis:
         'Over 4 years shipping end-to-end digital products — from high-traffic platforms for international clients and AI workflows to real-estate investment fintech infrastructure and multi-stack operational automation.',
+      cvPromptPrefix: 'For full details, feel free to ',
+      cvLinkLabel: 'download my cv',
+      cvPromptSuffix: '.',
       pillars: [
         {
           title: 'Global platforms and intelligent automation',

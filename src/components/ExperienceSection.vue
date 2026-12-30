@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from '@/composables/useI18n'
+import { profile } from '@/data/profile'
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
+const currentCv = computed(() => profile.cv[locale.value])
 
 const storylineRef = ref<HTMLElement | null>(null)
 const itemRefs = ref<HTMLElement[]>([])
@@ -72,7 +74,15 @@ onUnmounted(() => {
     <div class="container">
       <div v-reveal class="experience-header">
         <h2 class="section-title">{{ t.experience.heading }}</h2>
-        <p class="synthesis">{{ t.experience.synthesis }}</p>
+        <p class="synthesis">
+          {{ t.experience.synthesis }}
+          {{ t.experience.cvPromptPrefix
+          }}<a
+            :href="currentCv.href"
+            :download="currentCv.filename"
+            class="cv-inline-link"
+          >{{ t.experience.cvLinkLabel }}</a>{{ t.experience.cvPromptSuffix }}
+        </p>
       </div>
 
       <div ref="storylineRef" class="storyline">
@@ -147,6 +157,23 @@ onUnmounted(() => {
   font-size: clamp(0.98rem, 1.3vw, 1.06rem);
   line-height: 1.68;
   color: var(--ink-secondary);
+}
+
+.cv-inline-link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-400);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.cv-inline-link:hover {
+  color: var(--accent-800);
+  text-decoration-color: var(--accent-600);
 }
 
 /* Vertical animated storyline */
