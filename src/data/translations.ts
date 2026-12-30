@@ -104,7 +104,7 @@ export const translations: Record<Locale, TranslationContent> = {
     experience: {
       heading: 'Produto, escala global e automação na prática.',
       synthesis:
-        'Atuo há mais de 4 anos construindo produtos digitais completos — de plataformas globais de alto tráfego para clientes internacionais e pipelines de IA até infraestrutura de investimentos no mercado financeiro e automação operacional em múltiplas stacks.',
+        'Atuo há mais de 4 anos construindo produtos digitais completos, desde plataformas globais de alto tráfego para clientes internacionais e pipelines de IA até infraestrutura de investimentos no mercado financeiro e automação operacional em múltiplas stacks.',
       cvPromptPrefix: 'Para detalhes completos, você pode ',
       cvLinkLabel: 'baixar meu cv',
       cvPromptSuffix: '.',
@@ -181,7 +181,7 @@ export const translations: Record<Locale, TranslationContent> = {
     experience: {
       heading: 'Product craft, global scale, and practical automation.',
       synthesis:
-        'Over 4 years shipping end-to-end digital products — from high-traffic platforms for international clients and AI workflows to real-estate investment fintech infrastructure and multi-stack operational automation.',
+        'Over 4 years shipping end-to-end digital products, from high-traffic platforms for international clients and AI workflows to real-estate investment fintech infrastructure and multi-stack operational automation.',
       cvPromptPrefix: 'For full details, feel free to ',
       cvLinkLabel: 'download my cv',
       cvPromptSuffix: '.',
