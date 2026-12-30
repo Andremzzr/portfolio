@@ -1,0 +1,56 @@
+:root {
+  /* Pure minimal paper & deep charcoal ink */
+  --paper: #ffffff;
+  --ink: #0b120e;
+  --ink-secondary: #435048;
+  --ink-muted: #728077;
+
+  /* Primary Green palette built around #56F092 */
+  --accent-50: #effef5;
+  --accent-200: #b5f8d0;
+  --accent-400: #56f092;
+  --accent-600: #14b857;
+  --accent-800: #0c6933;
+  --accent-900: #084d25;
+
+  /* Luminous minimalist gradients based on #56F092 */
+  --grad-hero-wash:
+    radial-gradient(62% 52% at 50% -6%, rgba(86, 240, 146, 0.28) 0%, rgba(128, 244, 174, 0.11) 46%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(38% 34% at 84% 12%, rgba(86, 240, 146, 0.14) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(36% 32% at 16% 18%, rgba(181, 248, 208, 0.16) 0%, rgba(255, 255, 255, 0) 72%);
+  --grad-section-glow:
+    radial-gradient(58% 50% at 50% 0%, rgba(86, 240, 146, 0.14) 0%, rgba(255, 255, 255, 0) 75%);
+  --grad-cta: linear-gradient(135deg, #6cf3a1 0%, #56f092 52%, #2ad971 100%);
+  --grad-text: linear-gradient(115deg, #0b120e 0%, #0e8a41 58%, #14b857 100%);
+
+  /* Typography: Geist + Geist Mono */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & radii */
+  --max-width: 1080px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius-sm: 10px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layered minimalist elevation (no solid borders) */
+  --shadow-xs:
+    0 1px 2px rgba(11, 18, 14, 0.04),
+    0 2px 6px rgba(11, 18, 14, 0.03);
+  --shadow-card:
+    0 1px 2px rgba(11, 18, 14, 0.03),
+    0 10px 30px -12px rgba(11, 18, 14, 0.07),
+    0 2px 8px -2px rgba(11, 18, 14, 0.03);
+  --shadow-card-hover:
+    0 4px 12px -4px rgba(11, 18, 14, 0.06),
+    0 22px 44px -18px rgba(20, 184, 87, 0.18);
+  --shadow-accent:
+    0 10px 28px -8px rgba(86, 240, 146, 0.58),
+    0 2px 6px rgba(20, 184, 87, 0.18);
+  --shadow-accent-hover:
+    0 16px 36px -8px rgba(86, 240, 146, 0.72),
+    0 4px 10px rgba(20, 184, 87, 0.22);
+}
