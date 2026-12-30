@@ -6,7 +6,6 @@
   --ink-muted: #728077;
 
   /* Primary Green palette built around #56F092 */
-  --accent-50: #effef5;
   --accent-200: #b5f8d0;
   --accent-400: #56f092;
   --accent-600: #14b857;
@@ -26,11 +25,9 @@
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Layout & radii */
+  /* Layout */
   --max-width: 1080px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --radius-sm: 10px;
-  --radius-pill: 9999px;
 
   /* Motion */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);

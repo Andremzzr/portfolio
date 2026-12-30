@@ -1,9 +1,7 @@
 import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
-  plugins: [vue()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
@@ -11,14 +9,7 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
-    cssCodeSplit: true,
     minify: 'esbuild',
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ['vue', 'lenis']
-        }
-      }
-    }
+    cssMinify: true
   }
 })
