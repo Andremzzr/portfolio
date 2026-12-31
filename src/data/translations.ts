@@ -73,7 +73,7 @@ export const translations: Record<Locale, TranslationContent> = {
       rolePrefix: 'André Mezzalira Ribeiro',
       rolesSrOnly: 'André Mezzalira Ribeiro — Full Stack Developer e Product Developer AI based',
       subtitle:
-        'Engenharia de produto de ponta a ponta, unindo interfaces rápidas, arquitetura escalável e automações orientadas por IA.',
+        'Engenharia de produto de ponta a ponta, unindo UI moderna, arquitetura escalável e automações orientadas por IA.',
       statementPrefix: 'Transformando o caos do seu dia a dia em um ',
       statementHighlight: 'fluxo automatizado e organizado',
       statementSuffix: '.'
@@ -150,7 +150,7 @@ export const translations: Record<Locale, TranslationContent> = {
       rolePrefix: 'André Mezzalira Ribeiro',
       rolesSrOnly: 'André Mezzalira Ribeiro — Full Stack Developer and Product Developer AI based',
       subtitle:
-        'End-to-end product engineering blending crisp interfaces, scalable backend architecture, and AI-driven automation.',
+        'End-to-end product engineering blending modern UI, scalable backend architecture, and AI-driven automation.',
       statementPrefix: 'Transforming the chaos of your daily routine into an ',
       statementHighlight: 'automated, organized flow',
       statementSuffix: '.'
